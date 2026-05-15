@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UWorld Simulator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
+        .header { background: #003366; color: white; padding: 15px; font-weight: bold; }
+        .container { display: flex; padding: 20px; gap: 20px; }
+        .question-part { flex: 2; background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .exhibit-part { flex: 1; background: #e9ecef; padding: 20px; border-radius: 5px; text-align: center; }
+        .option { display: block; border: 1px solid #ccc; padding: 10px; margin: 10px 0; cursor: pointer; border-radius: 3px; }
+        .option:hover { background: #f0f7ff; border-color: #003366; }
+        .explanation { display: none; background: #fff9e6; border-left: 5px solid #ffcc00; padding: 15px; margin-top: 20px; }
+        .btn { background: #003366; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">Item 1 of 40 (QID: 1737) - Male Reproductive System</div>
+    <div class="container">
+        <div class="question-part">
+            <p id="q-text">A 63-year-old man comes to the office due to poor urine flow. Finasteride is started. What is the mechanism of action?</p>
+            <div class="option" onclick="check(false)">A) Inhibition of aromatase</div>
+            <div class="option" onclick="check(true)">B) Inhibition of 5-alpha reductase</div>
+            <div class="option" onclick="check(false)">C) Androgen receptor antagonism</div>
+            
+            <div id="explanation" class="explanation">
+                <strong>Correct Answer: B</strong><br>
+                Finasteride blocks 5-alpha reductase, preventing Testosterone → DHT conversion, which shrinks the prostate in BPH.
+            </div>
+            <button class="btn" onclick="showExpl()">Submit Answer</button>
+        </div>
+        <div class="exhibit-part">
+            <p><strong>Exhibits</strong></p>
+            <img src="img1.jpg" style="max-width: 100%; border: 1px solid #000;" alt="Exhibit Image (Click to upload your image)">
+        </div>
+    </div>
+
+    <script>
+        function check(isCorrect) {
+            if(isCorrect) alert("Correct!");
+            else alert("Incorrect, try again.");
+        }
+        function showExpl() {
+            document.getElementById('explanation').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
